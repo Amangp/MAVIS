@@ -13,7 +13,8 @@ __pycache__/
 venv/
 env/
 ENV/
-
+.venv311/
+.venv311_broken/
 # Packaging
 build/
 dist/

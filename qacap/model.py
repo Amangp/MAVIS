@@ -1,27 +1,3 @@
-"""QACap model: BLIP caption decoder + ViT image encoder + BERT question encoder.
-
-This module follows the architecture described in Sections 3.3.1--3.3.3 and
-Figure 5 of "Separation of Powers" (CVPR 2025):
-
-  * pretrained ViT image features F_v;
-  * BERT question features F_q;
-  * QAFD: MHSA(F_q,F_q,F_q), then MHCA(question,image,image), followed by
-    the token-wise and sentence-wise visual reweighting in Eqs. (3)--(8);
-  * BLIP text decoder over PET-prefixed caption tokens, cross-attending to
-    concatenate([F_tilde_q, F_tilde_v]);
-  * QARCL attention maps exposed to the training/loss code.
-
-The paper's main text does not state the numerical alpha value or the exact
-number of repeated QAFD blocks (shown as N x in Figure 5). They are therefore
-required constructor arguments rather than silently chosen defaults.
-
-Expected training batch fields are compatible with data_updated.py:
-    pixel_values, questions, decoder_input_ids, decoder_attention_mask
-
-The caption targets and PET-prefix masking are prepared by the Dataset; the
-caller computes L_cap and lambda_JS * L_JS using losses.py.
-"""
-
 from __future__ import annotations
 
 from typing import List, Optional, Sequence, Tuple, Union

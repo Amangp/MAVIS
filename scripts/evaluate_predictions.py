@@ -1,15 +1,3 @@
-"""Evaluate normalized QACap predictions with the metrics described in the paper.
-
-Input JSONL schema (one item per question):
-  {"dataset":"okvqa", "mode":"soft", "prediction":"...", "answers":[10 human answers]}
-  {"dataset":"aokvqa", "mode":"open-ended", "prediction":"...", "answers":[...]}
-  {"dataset":"aokvqa", "mode":"multiple-choice", "prediction":"B", "ground_truth":"B"}
-
-This script intentionally consumes prediction records, not raw benchmark
-annotation files. A source-specific dataset adapter is still required to
-produce these records from official validation JSON/JSONL files.
-"""
-
 from __future__ import annotations
 
 import argparse

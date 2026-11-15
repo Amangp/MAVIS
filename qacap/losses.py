@@ -1,23 +1,3 @@
-"""Losses for the CVPR 2025 QACap implementation.
-
-The paper defines the joint objective as
-
-    L = L_cap + lambda_JS * L_JS,
-
-where L_cap is caption negative log-likelihood and L_JS is the Jensen-Shannon
-Divergence between the QAFD and caption-generation regional attention maps.
-
-For QARCL, Figure 5 shows each token-to-region attention map being max-pooled
-over its query-token axis to obtain a vector over the shared image regions.
-Those two region vectors are normalized as probability distributions before
-computing JS divergence. This allows the question-token and caption-token
-axes to have different lengths while comparing the same image regions.
-
-This module deliberately does not supply a default lambda_JS: the paper says
-its value is discussed in the supplementary material, so it must be provided
-from a verified source/configuration rather than invented here.
-"""
-
 from __future__ import annotations
 
 from typing import Dict, Optional

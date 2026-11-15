@@ -1,39 +1,3 @@
-"""
-Prepare and validate the final QACap training manifest.
-
-This script operates on the selected-caption JSONL produced by
-generate_qacap_candidates.py. It validates the fields consumed by QACapDataset,
-checks that each sample has the five human COCO captions used by the paper,
-resolves image paths, verifies image readability, checks candidate-selection
-metadata when present, and writes a normalized JSONL atomically.
-
-Important scope boundary:
-- This script does NOT infer or merge the raw OK-VQA, A-OKVQA, and FVQA source
-  annotation formats. The original datasets use different schemas, and the
-  paper-specific 29,569-example construction must be implemented against the
-  actual files and their exact formats.
-- Run the source-specific import/merge stage first, then candidate generation
-  and selection, then this manifest validation step.
-- No train/validation split is created here: the paper describes using the
-  KBVQA training splits to construct the QACap dataset, and its main text does
-  not specify a new random split for the 29,569 synthesized examples.
-
-Expected input JSONL fields:
-    image          image path, absolute or relative to --root
-    question       original KBVQA question
-    answers        non-empty answer annotations
-    coco_captions  exactly five human-written COCO captions
-    caption        final selected question-aware caption
-
-Recommended additional provenance:
-    question_id, image_id, source_dataset, raw_caption_candidates,
-    caption_candidates, candidate_selection
-
-Output retains all fields and normalizes image paths to a path relative to
---root when possible. The resulting `image`, `question`, `caption`, `answers`
-and `image_id` fields are compatible with QACapDataset.
-"""
-
 from __future__ import annotations
 
 import argparse

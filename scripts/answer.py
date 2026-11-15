@@ -1,22 +1,3 @@
-"""
-Inference entry point for the CVPR 2025 QACap pipeline.
-
-Pipeline:
-    image + question
-        -> QACap question-aware caption
-        -> Claude 3.5 using Task Instruction / Context / Question prompt
-
-This script loads a checkpoint produced by checkpoint.py. It expects the
-checkpoint's `config` field to contain a `model` mapping with the required
-QAFD settings (`alpha`, `num_heads`, `qafd_layers`). The paper's main text does
-not state these numerical values, so they must come from the verified project
-configuration rather than being invented here.
-
-The paper does not state a maximum caption-generation length or an exact
-Anthropic API snapshot/token budget. These may be supplied through the saved
-inference config, CLI options, or the environment variables used by llm.py.
-"""
-
 from __future__ import annotations
 
 import argparse

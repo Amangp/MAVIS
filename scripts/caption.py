@@ -1,21 +1,3 @@
-"""
-QACap caption-only inference.
-
-This script performs:
-    image + question -> PET-conditioned QACap caption
-
-It deliberately does not call the LLM. Use answer.py for the complete
-caption-to-answer pipeline.
-
-Paper fidelity:
-- Rebuilds the model from the architecture settings saved in the checkpoint.
-- Uses the BLIP processor owned by QACap, matching the training dataset.
-- Calls QACap.generate_caption with the same PET question prefix.
-- Does not invent a default generation length: the paper's main text does not
-  specify max_new_tokens. Supply --max-new-tokens or set
-  inference.max_new_tokens in the saved configuration.
-"""
-
 from __future__ import annotations
 
 import argparse

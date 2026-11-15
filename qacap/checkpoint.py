@@ -1,11 +1,3 @@
-"""
-QACap checkpoint utilities.
-
-Saves model/training state, two-stage phase metadata, optional AMP scaler state,
-RNG states, and optional extra training-loop state. Checkpoints are written
-atomically so an interrupted save does not replace a valid previous checkpoint.
-"""
-
 from __future__ import annotations
 
 import os

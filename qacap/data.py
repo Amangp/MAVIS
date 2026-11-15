@@ -1,22 +1,3 @@
-"""Dataset and collation utilities for QACap caption training.
-
-The dataset supplies the three inputs required by the QACap captioning path:
-image pixels, the original question (for the question encoder/QAFD), and a
-BLIP-decoder sequence prefixed with the paper's PET question prompt.
-
-Expected JSONL fields per row:
-    image:   path to the image (absolute or relative to ``root``)
-    question: original KBVQA question
-    caption:  selected question-aware target caption (without the PET prompt)
-Optional fields:
-    answers:  list of reference answers
-    image_id: source dataset image identifier
-
-Important: the caption decoder sequence is built using the BLIP tokenizer,
-not the separate BERT tokenizer used by QAFD. Prompt tokens are context only;
-caption tokens and the end-of-sequence token are the supervised targets.
-"""
-
 from __future__ import annotations
 
 import json

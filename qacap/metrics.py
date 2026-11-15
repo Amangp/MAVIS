@@ -1,20 +1,3 @@
-"""
-Evaluation metrics for the Separation of Powers / QACap implementation.
-
-The paper describes:
-1. VQA soft accuracy for answers with ten human annotations:
-       min(number_of_matching_answers / 3, 1)
-2. Exact/phrase evaluation for short answers.
-3. For open-ended answers, the reference answer is considered correct when
-   its words appear accurately and in order in the generated response. The
-   paper's example ("another activity" in "doing another water activity")
-   indicates ordered, not necessarily contiguous, word matching.
-4. A-OKVQA direct-answer and multiple-choice accuracy are reported separately.
-
-Where the paper does not define additional benchmark-specific details, this
-module keeps the metric explicit rather than silently inventing one.
-"""
-
 from __future__ import annotations
 
 from collections.abc import Sequence

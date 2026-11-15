@@ -1,12 +1,3 @@
-"""Claude answering stage for the Separation of Powers / QACap pipeline.
-
-The paper's Figure 2 specifies three prompt elements: task instruction,
-question-aware caption as context, and the original question. The reported
-answering LLM is Claude 3.5. The prompt wording below is an implementation
-reconstruction; exact supplementary prompt text and API snapshot are not
-available in the supplied main-paper PDF.
-"""
-
 from __future__ import annotations
 
 import os
