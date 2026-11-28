@@ -23,6 +23,7 @@ from transformers.modeling_outputs import (
     Seq2SeqModelOutput,
 )
 from transformers.modeling_utils import PreTrainedModel
+from transformers.generation import GenerationMixin
 from transformers.utils import logging
 from .configuration_ofa import OFAConfig
 from .resnet import ResNet
@@ -1132,6 +1133,7 @@ class OFAEncoder(OFAPreTrainedModel):
         output_hidden_states: bool = False,
         token_embeddings: Optional[torch.Tensor] = None,
         sample_patch_num: Optional[int] = None,
+        return_dict: Optional[bool] = None,
     ):
         r"""
         Args:
@@ -1705,7 +1707,7 @@ class OFADecoder(OFAPreTrainedModel):
     "The bare OFA Model outputting raw hidden-states without any specific head on top.",
     OFA_START_DOCSTRING,
 )
-class OFAModel(OFAPreTrainedModel):
+class OFAModel(OFAPreTrainedModel, GenerationMixin):
     r"""
     The OFA model built with an encoder and a decoder only, without any classification head.
 
@@ -1906,18 +1908,22 @@ class OFAModel(OFAPreTrainedModel):
     def prepare_inputs_for_generation(
         self,
         decoder_input_ids=None,
-        past=None,
+        past_key_values=None,
         attention_mask=None,
         code_masks=None,
         use_cache=False,
         encoder_outputs=None,
+        past=None,
         **kwargs
     ):
-        # if attention_mask is None:
-        attention_mask = decoder_input_ids.new_zeros(decoder_input_ids.shape)
+        if past_key_values is None:
+            past_key_values = past
 
-        # cut decoder_input_ids if past is used
-        if past is not None:
+        attention_mask = decoder_input_ids.new_zeros(
+            decoder_input_ids.shape
+        )
+
+        if past_key_values is not None:
             decoder_input_ids = decoder_input_ids[:, -1:]
 
         return {
@@ -1929,12 +1935,11 @@ class OFAModel(OFAPreTrainedModel):
             "sample_patch_num": None,
             "attention_mask": attention_mask,
             "encoder_outputs": encoder_outputs,
-            "past_key_values": past,
+            "past_key_values": past_key_values,
             "decoder_input_ids": decoder_input_ids,
             "code_masks": code_masks,
             "use_cache": use_cache,
         }
-
     def prepare_decoder_input_ids_from_labels(self, labels: torch.Tensor):
         return shift_tokens_right(labels, self.config.pad_token_id, self.config.decoder_start_token_id)
 

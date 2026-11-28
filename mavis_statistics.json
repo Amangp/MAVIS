@@ -1,0 +1,33 @@
+{
+  "device": "CPU",
+  "runs": 10,
+  "parameters": {
+    "caption_parameters": 533861120,
+    "answer_parameters": 222903552,
+    "total_parameters": 756764672,
+    "caption_parameter_storage_bytes": 2135444480,
+    "answer_parameter_storage_bytes": 891614208,
+    "total_parameter_storage_bytes": 3027058688,
+    "caption_trainable_parameters": 533861120,
+    "answer_trainable_parameters": 222903552
+  },
+  "latency_seconds": {
+    "mean": 13.492279080016306,
+    "median": 13.196938350010896,
+    "std_population": 0.6679598069693516,
+    "min": 13.113743000023533,
+    "max": 15.399647500016727
+  },
+  "throughput_images_per_second": 0.07411646276136703,
+  "caption_words": {
+    "mean": 8,
+    "std_population": 0.0
+  },
+  "answer_words": {
+    "mean": 8,
+    "std_population": 0.0
+  },
+  "peak_cuda_memory_gb": null,
+  "last_caption": "a pagoda next to a body of water",
+  "last_answer": "a pagoda next to a body of water"
+}

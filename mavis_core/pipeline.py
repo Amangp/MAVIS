@@ -19,7 +19,10 @@ class MavisPipeline(nn.Module):
         super().__init__()
         self.caption_tokenizer = OFATokenizer.from_pretrained(caption_checkpoint)
         self.caption_model = OFAModel.from_pretrained(caption_checkpoint, use_cache=True)
-        self.answer_tokenizer = T5Tokenizer.from_pretrained(answer_checkpoint)
+        self.answer_tokenizer = T5Tokenizer.from_pretrained(
+            answer_checkpoint,
+            legacy=True
+        )
         self.answer_model = T5ForConditionalGeneration.from_pretrained(answer_checkpoint)
         self.preprocess = transforms.Compose([
             transforms.Resize((480, 480), interpolation=transforms.InterpolationMode.BICUBIC),
